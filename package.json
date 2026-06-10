@@ -1,0 +1,9 @@
+{
+  "name": "sm2-visual-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SM2 key, encryption and DER/JWK visual tool",
+  "scripts": {
+    "build": "node scripts/build.js"
+  }
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SM2</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">SM2 Crypto Console</p>
+        <h1>SM2 密钥与加解密工具</h1>
+      </div>
+      <div class="status-pill">C1C3C2 模式</div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <button class="nav-item active" data-panel="keys">密钥生成</button>
+        <button class="nav-item" data-panel="cipher">加密解密</button>
+        <button class="nav-item" data-panel="public-der">公钥 DER</button>
+        <button class="nav-item" data-panel="private-pkcs8">私钥 PKCS#8</button>
+        <button class="nav-item" data-panel="jwk">JWK 导出</button>
+      </aside>
+
+      <section class="content">
+        <section class="panel active" id="keys">
+          <div class="panel-head">
+            <div>
+              <h2>生成 SM2 密钥对</h2>
+              <p>生成裸公钥与裸私钥，并提供 Base64 视图用于系统对接。</p>
+            </div>
+            <button class="primary-btn" id="generateKeys">生成密钥</button>
+          </div>
+          <div class="grid two">
+            <label class="field">
+              <span>公钥 Hex</span>
+              <textarea id="keyPublicHex" readonly></textarea>
+            </label>
+            <label class="field">
+              <span>私钥 Hex</span>
+              <textarea id="keyPrivateHex" readonly></textarea>
+            </label>
+            <label class="field">
+              <span>公钥 Base64</span>
+              <textarea id="keyPublicBase64" readonly></textarea>
+            </label>
+            <label class="field">
+              <span>私钥 Base64</span>
+              <textarea id="keyPrivateBase64" readonly></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" id="cipher">
+          <div class="panel-head">
+            <div>
+              <h2>SM2 加密与解密</h2>
+              <p>输入裸公钥加密，输入裸私钥解密，密文支持 Hex 或 Base64。</p>
+            </div>
+            <div class="actions">
+              <button class="secondary-btn" id="fillCipherKeys">填入生成密钥</button>
+              <button class="primary-btn" id="encryptBtn">加密</button>
+              <button class="primary-btn" id="decryptBtn">解密</button>
+            </div>
+          </div>
+          <div class="grid two">
+            <label class="field wide">
+              <span>明文</span>
+              <textarea id="plainText">plaintext</textarea>
+            </label>
+            <label class="field">
+              <span>公钥 Hex</span>
+              <textarea id="cipherPublicKey"></textarea>
+            </label>
+            <label class="field">
+              <span>私钥 Hex</span>
+              <textarea id="cipherPrivateKey"></textarea>
+            </label>
+            <label class="field">
+              <span>密文 Hex</span>
+              <textarea id="cipherHex"></textarea>
+            </label>
+            <label class="field">
+              <span>密文 Base64</span>
+              <textarea id="cipherBase64"></textarea>
+            </label>
+            <label class="field wide">
+              <span>解密结果</span>
+              <textarea id="decryptResult" readonly></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" id="public-der">
+          <div class="panel-head">
+            <div>
+              <h2>公钥 DER 转换</h2>
+              <p>在裸公钥 Hex 与 SubjectPublicKeyInfo DER Base64 之间转换。</p>
+            </div>
+            <div class="actions">
+              <button class="secondary-btn" id="fillPublicKey">填入生成公钥</button>
+              <button class="primary-btn" id="publicToDerBtn">Hex 转 DER</button>
+              <button class="primary-btn" id="derToPublicBtn">DER 转 Hex</button>
+            </div>
+          </div>
+          <div class="grid two">
+            <label class="field">
+              <span>裸公钥 Hex</span>
+              <textarea id="publicDerHex"></textarea>
+            </label>
+            <label class="field">
+              <span>DER Base64</span>
+              <textarea id="publicDerBase64"></textarea>
+            </label>
+            <label class="field wide">
+              <span>DER Hex</span>
+              <textarea id="publicDerHexOut" readonly></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" id="private-pkcs8">
+          <div class="panel-head">
+            <div>
+              <h2>私钥 PKCS#8 转换</h2>
+              <p>将裸私钥封装为 PKCS#8，也可以从 PKCS#8 提取裸私钥与公钥。</p>
+            </div>
+            <div class="actions">
+              <button class="secondary-btn" id="fillPrivatePair">填入生成密钥</button>
+              <button class="primary-btn" id="privateToPkcs8Btn">Hex 转 PKCS#8</button>
+              <button class="primary-btn" id="pkcs8ToPrivateBtn">PKCS#8 转 Hex</button>
+            </div>
+          </div>
+          <div class="grid two">
+            <label class="field">
+              <span>裸私钥 Hex</span>
+              <textarea id="pkcs8PrivateHex"></textarea>
+            </label>
+            <label class="field">
+              <span>配套公钥 Hex</span>
+              <textarea id="pkcs8PublicHex"></textarea>
+            </label>
+            <label class="field">
+              <span>PKCS#8 Base64</span>
+              <textarea id="pkcs8Base64"></textarea>
+            </label>
+            <label class="field">
+              <span>PKCS#8 Hex</span>
+              <textarea id="pkcs8Hex" readonly></textarea>
+            </label>
+            <label class="field">
+              <span>提取私钥 Base64</span>
+              <textarea id="extractedPrivateBase64" readonly></textarea>
+            </label>
+            <label class="field">
+              <span>提取公钥 Base64</span>
+              <textarea id="extractedPublicBase64" readonly></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" id="jwk">
+          <div class="panel-head">
+            <div>
+              <h2>JWK 导出</h2>
+              <p>从 DER 公钥或 PKCS#8 私钥导出 SM2 JWK。</p>
+            </div>
+            <div class="actions">
+              <button class="secondary-btn" id="fillJwkInputs">填入转换结果</button>
+              <button class="primary-btn" id="publicJwkBtn">公钥 JWK</button>
+              <button class="primary-btn" id="privateJwkBtn">私钥 JWK</button>
+            </div>
+          </div>
+          <div class="grid two">
+            <label class="field">
+              <span>公钥 DER Base64</span>
+              <textarea id="jwkPublicDer"></textarea>
+            </label>
+            <label class="field">
+              <span>私钥 PKCS#8 Base64</span>
+              <textarea id="jwkPkcs8"></textarea>
+            </label>
+            <label class="field wide">
+              <span>JWK 输出</span>
+              <textarea id="jwkOutput" readonly></textarea>
+            </label>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="./vendor/sm2.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
